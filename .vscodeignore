@@ -1,0 +1,6 @@
+.vscode/**
+.gitignore
+.git/**
+**/*.map
+node_modules/**
+images/*.psd

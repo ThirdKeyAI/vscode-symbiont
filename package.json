@@ -1,0 +1,59 @@
+{
+  "name": "vscode-symbiont",
+  "displayName": "Symbiont",
+  "description": "Syntax highlighting for the Symbiont (.symbi) agent DSL — part of the ThirdKey trust stack.",
+  "version": "0.1.0",
+  "publisher": "thirdkey",
+  "author": {
+    "name": "ThirdKey AI",
+    "email": "jascha@thirdkey.ai",
+    "url": "https://thirdkey.ai"
+  },
+  "license": "Apache-2.0",
+  "icon": "images/icon.png",
+  "homepage": "https://github.com/ThirdKeyAI/vscode-symbiont",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ThirdKeyAI/vscode-symbiont.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ThirdKeyAI/vscode-symbiont/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "symbiont",
+    "symbi",
+    "agent",
+    "dsl",
+    "tree-sitter"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "symbi",
+        "aliases": [
+          "Symbi",
+          "Symbiont",
+          "symbiont"
+        ],
+        "extensions": [
+          ".symbi",
+          ".dsl"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "symbi",
+        "scopeName": "source.symbi",
+        "path": "./syntaxes/symbi.tmLanguage.json"
+      }
+    ]
+  }
+}

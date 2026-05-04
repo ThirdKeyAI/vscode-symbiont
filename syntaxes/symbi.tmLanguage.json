@@ -1,0 +1,85 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Symbi",
+  "scopeName": "source.symbi",
+  "fileTypes": ["symbi", "dsl"],
+  "patterns": [
+    { "include": "#comment" },
+    { "include": "#keyword" },
+    { "include": "#policy-keyword" },
+    { "include": "#control" },
+    { "include": "#type-builtin" },
+    { "include": "#constant" },
+    { "include": "#string" },
+    { "include": "#vault-url" },
+    { "include": "#duration" },
+    { "include": "#number" },
+    { "include": "#operator" },
+    { "include": "#identifier" }
+  ],
+  "repository": {
+    "comment": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.symbi",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.line.number-sign.symbi",
+          "match": "#.*$"
+        }
+      ]
+    },
+    "keyword": {
+      "name": "keyword.declaration.symbi",
+      "match": "\\b(agent|policy|function|type|schedule|channel|memory|webhook|metadata|capabilities|with|search|filter|data_classification)\\b"
+    },
+    "policy-keyword": {
+      "name": "keyword.operator.policy.symbi",
+      "match": "\\b(allow|deny|require|audit|in)\\b"
+    },
+    "control": {
+      "name": "keyword.control.symbi",
+      "match": "\\b(if|else|let|return|for|match|try|catch|not)\\b"
+    },
+    "type-builtin": {
+      "name": "support.type.primitive.symbi",
+      "match": "\\b(String|int|float|bool)\\b"
+    },
+    "constant": {
+      "name": "constant.language.symbi",
+      "match": "\\b(true|false)\\b"
+    },
+    "string": {
+      "name": "string.quoted.double.symbi",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.symbi",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "vault-url": {
+      "name": "string.special.url.symbi",
+      "match": "vault://[A-Za-z0-9_\\-/.]+"
+    },
+    "duration": {
+      "name": "constant.numeric.duration.symbi",
+      "match": "\\b\\d+(\\.seconds|\\.minutes|\\.hours|s|m|h|d|w|months|y)\\b"
+    },
+    "number": {
+      "name": "constant.numeric.symbi",
+      "match": "\\b\\d+(_\\d+)*(\\.\\d+)?\\b"
+    },
+    "operator": {
+      "name": "keyword.operator.symbi",
+      "match": "(==|!=|<=|>=|=>|->|&&|\\|\\||\\+=|-=|\\*=|/=|%=|=|!|<|>|\\+|-|\\*|/|%|:|,|;|\\.)"
+    },
+    "identifier": {
+      "name": "variable.other.symbi",
+      "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b"
+    }
+  }
+}
